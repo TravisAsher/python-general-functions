@@ -1,6 +1,8 @@
 # Python General Functions, Shortcuts, and Help Operations
-This document contains the general functions that I have created or use in Python, the general shortcuts that I use to navigate the Spyder environment, and a help operations comparison between R and Python. The document is currently split between two function types: general functions and functions that I use for video games.
+This document contains the general functions that I have created or use in Python, the general shortcuts that I use to navigate the Spyder environment, and a help operations comparison between R and Python. 
 
+## Quick Access
+* **Core Code:** [View Python Utility Functions (`.py`)](./updated_travis_functions.py)
 
 ## Current Spyder Shortcuts:
 ### Panel Navigation:
@@ -89,11 +91,3 @@ This document contains the general functions that I have created or use in Pytho
 * **`preimages_of_Y_when_min_is_rm()`**: This function takes a positive integer n-tuple and outputs a list of n+1-tuples where new entries are from the set of values ranging from the 1 to the minimum value of the list. By default, all permutations are outputted; however, if optional parameter 'unique' is set to be True, only the unique permutations are outputted.
 
 * **`gen_randint()`**: Takes a positive integer n-tuple and outputs a list of n+1-tuples where new entries are from the set of values ranging from the 1 to the minimum value of the list. By default, all permutations are outputted; however, if optional parameter 'unique' is set to be True, only the unique permutations are outputted.
-
-
-## Current Game Functions:
-* **`qck_input`**: Extends the default `input()` function to allow keywords `EXIT` or `QUIT` to automatically break out of the function
-
-* **`ftl_store_qckconvert()`**: A user-input focused program that allows the user to quickly summarize the relevant stats useful for a store in the game, FTL, and translates them into human-interpreted language 
-
-* **`PoE_attribute_tracker()`**: This function allows the user to adjust attribute values for their character from an initial blank state. Things it will do: adjust integer increments or decrements to the included attributes, decline (most) unacceptable input attempts, continue to iterate until the user indicates that they are finished. Things it will not do: accept float value adjustments to handle user input with multiple colons.
