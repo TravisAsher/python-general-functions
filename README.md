@@ -54,9 +54,9 @@ This document contains the general functions that I have created or use in Pytho
 
 ### Data Engineering and Anomaly Detection
 
-* **`canon_schema_translate_df()`**: Inverts a given dictionary schema and renames the inputted dataframe's columns to the new canonical schema.
-
 * **`canon_schema_invert()`**: Inverts a given dictionary schema and returns the result.
+
+* **`canon_schema_translate_df()`**: Takes a dataframe object (`df`) and a dictionary of iterable values (`canonical_schema`), uses `canon_schema_invert()` to invert the key-value pairs of `canonical_schema`, and renames the columns of `df` based on the inverted schema.
 
 * **`mad_thresh_nan()`**: Takes a dataframe object (`df`) of numerical dtypes, calculates the median absolute deviation (MAD) (`mad`) for each column, creates a mask that checks if every entry of `df` is within  the closed interval of the magnitude of `4*mad` centered on the column median (`master_med`), and then checks if the negation of that mask occurs across any value in that row. Returns a bool array of length corresponding to the number of rows of `df`. Note that any row containing a `NaN` value will be automatically marked as an aberration row. This returned array would be useful to apply as a conditional mask to "unselect" rows.
 
