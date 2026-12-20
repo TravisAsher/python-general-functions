@@ -49,7 +49,7 @@ This document contains the general functions that I have created or use in Pytho
 
 * **`row_speed_calc()`**: Creates a new speed variable using the passed GeoDataFrame object's `geometry` and time data (`time_col`). By default, this procedure will calculate this new speed for each row by comparing that row's `geometry`/`time_col` values to the respective column's value in the previous row. If passed a column value to aggregate data by (`group`), then the new speed value for a given row will restrict calculation to the row's respective group value; this is important to avoid calculating a junk speed value that jumps from end of one specific route to the start of a separate route. 
 
-* **`abnormal_row_speed()`**: Takes in a Pandas GeoDataFrame object and a threshold, calculates the speed of each object in a `v_id` group in miles/hour, compares these values to the threshold value, and outputs a NumPy boolean array object of if a respective row is outside of the threshold or not.
+* **`abnormal_row_speed()`**: Takes a GeoPandas GeoDataFrame object with `time_col` time column and `speed_col` speed column, determines if any entries of `speed_col` have magnitude exceeding or equal to `threshold`, and returns the geodataframe with aberrant entries removed. Note that the nature of this process means that every time an aberrant value is encountered, all of the successive row values for  `speed_col` must be recalculated.
 
 
 ### Data Engineering and Anomaly Detection
