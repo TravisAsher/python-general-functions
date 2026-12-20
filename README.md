@@ -58,7 +58,7 @@ This document contains the general functions that I have created or use in Pytho
 
 * **`canon_schema_invert()`**: Inverts a given dictionary schema and returns the result.
 
-* **`mad_thresh_nan()`**: Calculates the MAD (median absolute deviation) value of a bounding box, determines if a value lies outside of this MAD, and returns a numpy boolean array indicating if a given row lies within the MAD (returns `True`) or not (returns `False`).
+* **`mad_thresh_nan()`**: Takes a dataframe object (`df`) of numerical dtypes, calculates the median absolute deviation (MAD) (`mad`) for each column, creates a mask that checks if every entry of `df` is within  the closed interval of the magnitude of `4*mad` centered on the column median (`master_med`), and then checks if the negation of that mask occurs across any value in that row. Returns a bool array of length corresponding to the number of rows of `df`. Note that any row containing a `NaN` value will be automatically marked as an aberration row. This returned array would be useful to apply as a conditional mask to "unselect" rows.
 
 
 ### Regex and Text Processing
