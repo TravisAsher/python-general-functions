@@ -28,7 +28,7 @@ This document contains the general functions that I have created or use in Pytho
 * In Spyder, insert a section by typing "# %%" followed by the title; this functions similarly to "Insert a section" in RStudio  
 * In Spyder, to query a method of a data type, use the format "datatype.method?"; for example, to query the method ".sort_values()" of the pandas.DataFrame type, we input "pandas.DataFrame.sort_values?" into the console
     > <sub>**IMPORTANT NOTE**: If the pandas library is imported under a different name, such as `import pandas as pd` -> `pd`, then replace the initial `pandas` with `pd`: `pd.DataFrame.sort_values?`</sub>
-* In Spyder, when working with the `pathlib` library, the initial "Run file" {*Ctrl + Return*} sets the current working directory to that script's path/folder
+* In Spyder, when working with the `pathlib` library, the initial "Run file" (*Ctrl + Return*) sets the current working directory to that script's path/folder
 
 ## Help Operations R/Python Comparison
 
@@ -45,11 +45,11 @@ This document contains the general functions that I have created or use in Pytho
 
 ### Geospatial and Trajectory
 
-* **`reproject_to_UTM()`**: Takes in a Pandas GeoDataFrame object, checks various conditions to see if a UTM  projection is an appropriate choice for the GeoDataFrame, determines that specific UTM if it exists, and then returns the reprojected GeoDataFrame object.
+* **`reproject_to_UTM()`**: Takes in a Pandas GeoDataFrame object, checks various conditions to see if a UTM projection is an appropriate choice for the GeoDataFrame, determines that specific UTM if it exists, and then returns the reprojected GeoDataFrame object.
 
 * **`row_speed_calc()`**: Creates a new speed variable using the passed GeoDataFrame object's `geometry` and time data (`time_col`). By default, this procedure will calculate this new speed for each row by comparing that row's `geometry`/`time_col` values to the respective column's value in the previous row. If passed a column value to aggregate data by (`group`), then the new speed value for a given row will restrict calculation to the row's respective group value; this is important to avoid calculating a junk speed value that jumps from end of one specific route to the start of a separate route. 
 
-* **`abnormal_row_speed()`**: Takes a GeoPandas GeoDataFrame object with `time_col` time column and `speed_col` speed column, determines if any entries of `speed_col` have magnitude exceeding or equal to `threshold`, and returns the geodataframe with aberrant entries removed. Note that the nature of this process means that every time an aberrant value is encountered, all of the successive row values for  `speed_col` must be recalculated.
+* **`abnormal_row_speed()`**: Takes a GeoPandas GeoDataFrame object with `time_col` time column and `speed_col` speed column, determines if any entries of `speed_col` have magnitude exceeding or equal to `threshold`, and returns the geodataframe with aberrant entries removed. Note that the nature of this process means that every time an aberrant value is encountered, all of the successive row values for `speed_col` must be recalculated.
 
 
 ### Data Engineering and Anomaly Detection
@@ -58,7 +58,7 @@ This document contains the general functions that I have created or use in Pytho
 
 * **`canon_schema_translate_df()`**: Takes a dataframe object (`df`) and a dictionary of iterable values (`canonical_schema`), uses `canon_schema_invert()` to invert the key-value pairs of `canonical_schema`, and renames the columns of `df` based on the inverted schema.
 
-* **`mad_thresh_nan()`**: Takes a dataframe object (`df`) of numerical dtypes, calculates the median absolute deviation (MAD) (`mad`) for each column, creates a mask that checks if every entry of `df` is within  the closed interval of the magnitude of `4*mad` centered on the column median (`master_med`), and then checks if the negation of that mask occurs across any value in that row. Returns a bool array of length corresponding to the number of rows of `df`. Note that any row containing a `NaN` value will be automatically marked as an aberration row. This returned array would be useful to apply as a conditional mask to "unselect" rows.
+* **`mad_thresh_nan()`**: Takes a dataframe object (`df`) of numerical dtypes, calculates the median absolute deviation (MAD) (`mad`) for each column, creates a mask that checks if every entry of `df` is within the closed interval of the magnitude of `4*mad` centered on the column median (`master_med`), and then checks if the negation of that mask occurs across any value in that row. Returns a bool array of length corresponding to the number of rows of `df`. Note that any row containing a `NaN` value will be automatically marked as an aberration row. This returned array would be useful to apply as a conditional mask to "unselect" rows.
 
 
 ### Regex and Text Processing
@@ -69,12 +69,11 @@ This document contains the general functions that I have created or use in Pytho
 
 * **`qck_multisplit()`**: Displays `re.split()` results for potentially lists of patterns and strings. Has an optional parameter that can be passed in order to keep track of multiple variables over the course of the function that outputs the information as a `Pandas DataFrame` object when the loops terminate; otherwise, will output a list of lists of the split string results or a single list of the split string results if pattern and string are strings. Validates and processes regex patterns with flexible flag handling.
 
-* **`qck_findall()`**: Performs the pattern expression operations  `re.findall()`. If passed a list of patterns or a list of strings, will perform operation on all combinations of patterns and strings. Has an optional parameter that can be passed in order to keep track of multiple variables over the course of the function that outputs the information as a `Pandas DataFrame` object when the loops terminate; otherwise, will output various lists of lists, strings, and tuples based on how many capture groups the patterns have; and a list of strings or tuples results if pattern and string are strings. Validates and processes regex patterns with flexible flag handling.
+* **`qck_findall()`**: Performs the pattern expression operations `re.findall()`. If passed a list of patterns or a list of strings, will perform the operation on all combinations of patterns and strings. Has an optional parameter that can be passed in order to keep track of multiple variables over the course of the function that outputs the information as a `Pandas DataFrame` object when the loops terminate; otherwise, will output various lists of lists, strings, and tuples based on how many capture groups the patterns have; and a list of strings or tuples results if pattern and string are strings. Validates and processes regex patterns with flexible flag handling.
 
 
 ### General Python Utilities
 
 * **`is_hashable()`**: Takes an argument of a type object or iterable of objects and prints if it or its arguments are hashable. When called without an argument, defaults to testing a list of general Python types.
-  
 
 
