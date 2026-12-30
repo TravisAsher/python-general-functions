@@ -22,6 +22,8 @@ import polars as pl
 
 
 
+# %% Geospatial and Trajectory
+
 def reproject_to_UTM(gdf, width_threshold = 6, equator_threshold = 0.5):
     """
     This function takes in a Pandas GeoDataFrame object and checks various conditions to see if 
@@ -87,56 +89,6 @@ def reproject_to_UTM(gdf, width_threshold = 6, equator_threshold = 0.5):
     reprojected_input = gdf.to_crs(EPSG)
     print(f"Your new crs is `{EPSG}`.\n")
     return reprojected_input
-# --- END FUNCTION ---------------------------------------------------------------------------
-
-
-
-def is_hashable(input_types="Example"):
-    """
-    Takes an argument of a type object or iterable of objects and prints if it or its arguments 
-    are hashable. When called without an argument, defaults to testing a list of general Python
-    types.
-
-    Parameters
-    ----------
-    input_types : type, optional
-        An object of type `type` or a list of objects of type `type`. The default is "Example",
-        which triggers the function to take on a list of general Python types as its argument.
-
-    Returns
-    -------
-    None.
-    """
-    # The default input is a list of basic Python types
-    if input_types == "Example":
-        input_types = [
-            str, bytes, bytearray, int, float, complex,
-            list, tuple, bool, dict, set, frozenset, type(None)
-        ]
-        
-    # Tries to compute the length of the input argument. If it is a single type object, this will
-    # fail, and then the input will be placed into a singleton list.
-    try:
-        len(input_types)
-    except TypeError:
-        input_types = [input_types]
-        
-    # Checks to see if all entries of `input_types` are of the `type` type. If this fails, an
-    #  error will be raised. The edge case of an empty list or tuple is filtered out by the first
-    #  conditional statement.
-    if not input_types or not all(isinstance(i, type) for i in input_types):
-        raise TypeError("Function only accepts `type` type objects as input.")    
-        
-    hash_word = "a hashable type"
-    max_label = max(len(f"'{x}'") for x in input_types)
-    
-    for entry in input_types:
-        label_is = f"'{entry}'"
-        label_not = f"'{entry}' is"
-        if getattr(entry, "__hash__", None) is None:
-            print(f"{label_not:-<{max_label+5}}> NOT <{hash_word:->{len(hash_word)+2}}.")
-        else:
-            print(f"{label_is:-<{max_label+5}}> IS <{hash_word:->{len(hash_word)+2}}.")
 # --- END FUNCTION ---------------------------------------------------------------------------
 
 
@@ -286,6 +238,8 @@ def abnormal_row_speed(gdf, threshold=100, time_col = "timestamp", speed_col= "s
 
 
 
+# %% Data Engineering and Anomaly Detection
+
 def canon_schema_invert(canonical_schema):
     """
     Takes a dictionary as input and returns the inverted schema.
@@ -379,6 +333,8 @@ def mad_thresh_nan(df):
 # --- END FUNCTION ---------------------------------------------------------------------------
 
 
+
+# %% Regex and Text Processing
 
 def qck_cut(pattern, string, maxsplit = 0, flags = 0, return_end = False):
     """
@@ -921,4 +877,56 @@ def qck_findall(pattern, string, flags = 0, track = False, suppress = False):
         
     # Default case: return a clean list of lists containing all the match lists from the run
     return [re.findall(p, s, flags = flags) for p in patterns for s in strings]
+# --- END FUNCTION ---------------------------------------------------------------------------
+
+
+
+# %% General Python Utilities
+
+def is_hashable(input_types="Example"):
+    """
+    Takes an argument of a type object or iterable of objects and prints if it or its arguments 
+    are hashable. When called without an argument, defaults to testing a list of general Python
+    types.
+
+    Parameters
+    ----------
+    input_types : type, optional
+        An object of type `type` or a list of objects of type `type`. The default is "Example",
+        which triggers the function to take on a list of general Python types as its argument.
+
+    Returns
+    -------
+    None.
+    """
+    # The default input is a list of basic Python types
+    if input_types == "Example":
+        input_types = [
+            str, bytes, bytearray, int, float, complex,
+            list, tuple, bool, dict, set, frozenset, type(None)
+        ]
+        
+    # Tries to compute the length of the input argument. If it is a single type object, this will
+    # fail, and then the input will be placed into a singleton list.
+    try:
+        len(input_types)
+    except TypeError:
+        input_types = [input_types]
+        
+    # Checks to see if all entries of `input_types` are of the `type` type. If this fails, an
+    #  error will be raised. The edge case of an empty list or tuple is filtered out by the first
+    #  conditional statement.
+    if not input_types or not all(isinstance(i, type) for i in input_types):
+        raise TypeError("Function only accepts `type` type objects as input.")    
+        
+    hash_word = "a hashable type"
+    max_label = max(len(f"'{x}'") for x in input_types)
+    
+    for entry in input_types:
+        label_is = f"'{entry}'"
+        label_not = f"'{entry}' is"
+        if getattr(entry, "__hash__", None) is None:
+            print(f"{label_not:-<{max_label+5}}> NOT <{hash_word:->{len(hash_word)+2}}.")
+        else:
+            print(f"{label_is:-<{max_label+5}}> IS <{hash_word:->{len(hash_word)+2}}.")
 # --- END FUNCTION ---------------------------------------------------------------------------
